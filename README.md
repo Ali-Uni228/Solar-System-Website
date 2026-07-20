@@ -12,17 +12,17 @@ Solar System Explorer is a front-end web project covering the planets, moons, hi
 
 ## ✨ Features
 
-- 🏠 **Home** — animated hero section with a scroll-driven 3D "warp" background (Three.js)
-- 🪐 **Solar System page** — overview of the Sun, all 8 planets, and other notable bodies
-- 📋 **Planets page** — list of planets with an expandable overlay for details
-- 🔍 **Planet Details page** — per-planet stats, fun facts, and related missions
-- ⚖️ **Compare page** — side-by-side comparison of any two planets (diameter, distance, temperature, orbital period)
-- 🖼️ **Gallery** — 75-item image gallery (planets, moons, deep space) with a lightbox viewer
-- 🚀 **Missions page** — historic mission cards **plus** a live feed of real upcoming/recent rocket launches pulled from a public API
-- 🔭 **Discoveries page** — timeline of 18 major space discoveries with images and descriptions
-- ℹ️ **About page** — project background and roadmap
-- 🎞️ Page-to-page transition animations and scroll-triggered effects (GSAP)
-- 📱 Responsive navigation with a mobile menu toggle
+-  **Home** — animated hero section with a scroll-driven 3D "warp" background (Three.js)
+-  **Solar System page** — overview of the Sun, all 8 planets, and other notable bodies
+-  **Planets page** — list of planets with an expandable overlay for details
+-  **Planet Details page** — per-planet stats, fun facts, and related missions
+-  **Compare page** — side-by-side comparison of any two planets (diameter, distance, temperature, orbital period)
+-  **Gallery** — 75-item image gallery (planets, moons, deep space) with a lightbox viewer
+-  **Missions page** — historic mission cards **plus** a live feed of real upcoming/recent rocket launches pulled from a public API
+-  **Discoveries page** — timeline of 18 major space discoveries with images and descriptions
+- ℹ **About page** — project background and roadmap
+- Page-to-page transition animations and scroll-triggered effects (GSAP)
+-  Responsive navigation with a mobile menu toggle
 
 ---
 

@@ -123,8 +123,6 @@ python -m http.server 8000
 
 ## 📸 Screenshots
 
-## 📸 Screenshots
-
 ### Home Page
 
 ![Home Page](screenshots/home.png)

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planets | Solar Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/planets-animated.css">
+    <style>
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .planet-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            text-align: center;
+            padding-bottom: 2rem;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .planet-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .planet-img-container {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            margin-bottom: 1rem;
+        }
+
+        .planet-orb {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .planet-card:hover .planet-orb {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .planet-name {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .planet-dist {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .planet-card .click-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: opacity 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .planet-card:hover .click-hint {
+            opacity: 1;
+        }
+
+        /* ── PLANET INFO OVERLAY ───────────────────────── */
+        .planet-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .planet-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .planet-overlay-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .planet-overlay-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1100px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .planet-overlay-orb-wrap {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .planet-overlay-orb-wrap .planet-orb {
+            width: 280px;
+            height: 280px;
+            animation: float-overlay 5s ease-in-out infinite;
+        }
+
+        .planet-overlay-orb-wrap .saturn-ring {
+            width: 480px;
+            height: 480px;
+        }
+
+        @keyframes float-overlay {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .planet-overlay-info {
+            flex: 1;
+            color: #fff;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        .planet-overlay-info::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .planet-overlay-info::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .planet-overlay-info::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+
+        .overlay-planet-name {
+            font-size: 3rem;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .overlay-planet-type {
+            color: var(--accent-color);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .overlay-desc {
+            line-height: 1.8;
+            color: #ccc;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .overlay-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .overlay-stat {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .overlay-stat small {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .overlay-stat-val {
+            color: var(--accent-color);
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .overlay-facts {
+            margin-bottom: 1.5rem;
+        }
+
+        .overlay-facts h4 {
+            color: var(--accent-warm);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .overlay-facts li {
+            list-style: none;
+            padding-left: 1.2rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+            color: #bbb;
+            font-size: 0.95rem;
+        }
+
+        .overlay-facts li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-warm);
+            font-size: 0.7rem;
+        }
+
+        .overlay-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 2rem;
+            z-index: 5001;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .overlay-close.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .overlay-close:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .overlay-btn-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .planet-overlay-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .planet-overlay-orb-wrap .planet-orb {
+                width: 180px;
+                height: 180px;
+            }
+
+            .overlay-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .overlay-planet-name {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html" class="active">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-title">
+            <h1>The Planets</h1>
+            <p>Explore the diverse worlds orbiting our Sun. Click any planet to zoom in.</p>
+        </section>
+
+        <section id="planet-list">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterPlanets('all')">All</button>
+                <button class="filter-btn" onclick="filterPlanets('inner')">Inner Planets</button>
+                <button class="filter-btn" onclick="filterPlanets('outer')">Outer Planets</button>
+                <button class="filter-btn" onclick="filterPlanets('dwarf')">Dwarf Planets</button>
+                <button class="filter-btn" onclick="filterPlanets('exo')">Exoplanets</button>
+            </div>
+
+            <div class="planet-grid">
+                <!-- Mercury -->
+                <div class="planet-card" data-type="inner" data-planet="mercury" onclick="openPlanetOverlay('mercury')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-mercury"></div>
+                    </div>
+                    <h2 class="planet-name">Mercury</h2>
+                    <p class="planet-dist">57.9 million km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Venus -->
+                <div class="planet-card" data-type="inner" data-planet="venus" onclick="openPlanetOverlay('venus')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-venus"></div>
+                    </div>
+                    <h2 class="planet-name">Venus</h2>
+                    <p class="planet-dist">108.2 million km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Earth -->
+                <div class="planet-card" data-type="inner" data-planet="earth" onclick="openPlanetOverlay('earth')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-earth"></div>
+                    </div>
+                    <h2 class="planet-name">Earth</h2>
+                    <p class="planet-dist">149.6 million km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Mars -->
+                <div class="planet-card" data-type="inner" data-planet="mars" onclick="openPlanetOverlay('mars')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-mars"></div>
+                    </div>
+                    <h2 class="planet-name">Mars</h2>
+                    <p class="planet-dist">227.9 million km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Jupiter -->
+                <div class="planet-card" data-type="outer" data-planet="jupiter" onclick="openPlanetOverlay('jupiter')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-jupiter"></div>
+                    </div>
+                    <h2 class="planet-name">Jupiter</h2>
+                    <p class="planet-dist">778.5 million km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Saturn -->
+                <div class="planet-card" data-type="outer" data-planet="saturn" onclick="openPlanetOverlay('saturn')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-saturn"></div>
+                        <div class="saturn-ring"></div>
+                    </div>
+                    <h2 class="planet-name">Saturn</h2>
+                    <p class="planet-dist">1.4 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Uranus -->
+                <div class="planet-card" data-type="outer" data-planet="uranus" onclick="openPlanetOverlay('uranus')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-uranus"></div>
+                    </div>
+                    <h2 class="planet-name">Uranus</h2>
+                    <p class="planet-dist">2.8 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Neptune -->
+                <div class="planet-card" data-type="outer" data-planet="neptune" onclick="openPlanetOverlay('neptune')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-neptune"></div>
+                    </div>
+                    <h2 class="planet-name">Neptune</h2>
+                    <p class="planet-dist">4.5 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Dwarf Planets -->
+                <div class="planet-card" data-type="dwarf" data-planet="pluto" onclick="openPlanetOverlay('pluto')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-pluto"></div>
+                    </div>
+                    <h2 class="planet-name">Pluto</h2>
+                    <p class="planet-dist">5.9 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="dwarf" data-planet="ceres" onclick="openPlanetOverlay('ceres')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-ceres"></div>
+                    </div>
+                    <h2 class="planet-name">Ceres</h2>
+                    <p class="planet-dist">413 million km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="dwarf" data-planet="haumea" onclick="openPlanetOverlay('haumea')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-haumea"></div>
+                    </div>
+                    <h2 class="planet-name">Haumea</h2>
+                    <p class="planet-dist">6.4 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="dwarf" data-planet="makemake"
+                    onclick="openPlanetOverlay('makemake')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-makemake"></div>
+                    </div>
+                    <h2 class="planet-name">Makemake</h2>
+                    <p class="planet-dist">6.8 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="dwarf" data-planet="eris" onclick="openPlanetOverlay('eris')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-eris"></div>
+                    </div>
+                    <h2 class="planet-name">Eris</h2>
+                    <p class="planet-dist">10.1 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="dwarf" data-planet="sedna" onclick="openPlanetOverlay('sedna')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-sedna"></div>
+                    </div>
+                    <h2 class="planet-name">Sedna</h2>
+                    <p class="planet-dist">13 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="dwarf" data-planet="quaoar" onclick="openPlanetOverlay('quaoar')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-quaoar"></div>
+                    </div>
+                    <h2 class="planet-name">Quaoar</h2>
+                    <p class="planet-dist">6.5 billion km from Sun</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <!-- Exoplanets -->
+                <div class="planet-card" data-type="exo" data-planet="kepler186f"
+                    onclick="openPlanetOverlay('kepler186f')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-kepler186f"></div>
+                    </div>
+                    <h2 class="planet-name">Kepler-186f</h2>
+                    <p class="planet-dist">500 light-years away</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="exo" data-planet="proximab" onclick="openPlanetOverlay('proximab')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-proximab"></div>
+                    </div>
+                    <h2 class="planet-name">Proxima Centauri b</h2>
+                    <p class="planet-dist">4.2 light-years away</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="exo" data-planet="trappist1e"
+                    onclick="openPlanetOverlay('trappist1e')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-trappist1e"></div>
+                    </div>
+                    <h2 class="planet-name">TRAPPIST-1e</h2>
+                    <p class="planet-dist">39 light-years away</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="exo" data-planet="cancri55e"
+                    onclick="openPlanetOverlay('cancri55e')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-55cancrie"></div>
+                    </div>
+                    <h2 class="planet-name">55 Cancri e</h2>
+                    <p class="planet-dist">41 light-years away</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="exo" data-planet="wasp12b" onclick="openPlanetOverlay('wasp12b')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-wasp12b"></div>
+                    </div>
+                    <h2 class="planet-name">WASP-12b</h2>
+                    <p class="planet-dist">1,400 light-years away</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+                <div class="planet-card" data-type="exo" data-planet="hd189733b"
+                    onclick="openPlanetOverlay('hd189733b')">
+                    <div class="planet-img-container">
+                        <div class="planet-orb planet-hd189733b"></div>
+                    </div>
+                    <h2 class="planet-name">HD 189733 b</h2>
+                    <p class="planet-dist">64 light-years away</p>
+                    <div class="click-hint">🔍 Click to explore</div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Planet Info Overlay -->
+    <div class="planet-overlay" id="planetOverlay">
+        <div class="planet-overlay-bg" onclick="closePlanetOverlay()"></div>
+        <div class="planet-overlay-content" id="overlayContent"></div>
+    </div>
+    <button class="overlay-close" id="overlayClose" onclick="closePlanetOverlay()">✕</button>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Solar Explorer.
+        </div>
+    </footer>
+
+    <script src="js/gallery-data.js"></script>
+    <script src="js/discoveries-data.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        function filterPlanets(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const cards = document.querySelectorAll('.planet-card');
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        /* ── PLANET ZOOM OVERLAY ─────────────────────────── */
+        function openPlanetOverlay(planetId) {
+            const data = solarData.planets[planetId];
+            if (!data) return;
+
+            const overlay = document.getElementById('planetOverlay');
+            const content = document.getElementById('overlayContent');
+            const closeBtn = document.getElementById('overlayClose');
+
+            // Build ring HTML for Saturn
+            const ringHtml = planetId === 'saturn' ? '<div class="saturn-ring"></div>' : '';
+
+            content.innerHTML = `
+                <div class="planet-overlay-orb-wrap">
+                    <div class="planet-orb planet-${planetId}" style="width:280px;height:280px;"></div>
+                    ${ringHtml}
+                </div>
+                <div class="planet-overlay-info">
+                    <h1 class="overlay-planet-name">${data.name}</h1>
+                    <div class="overlay-planet-type">${data.type}</div>
+                    <p class="overlay-desc">${data.desc}</p>
+
+                    <div class="overlay-stats-grid">
+                        <div class="overlay-stat"><small>Distance (Sun)</small><div class="overlay-stat-val">${data.stats.distance}</div></div>
+                        <div class="overlay-stat"><small>Year Length</small><div class="overlay-stat-val">${data.stats.year}</div></div>
+                        <div class="overlay-stat"><small>Day Length</small><div class="overlay-stat-val">${data.stats.day}</div></div>
+                        <div class="overlay-stat"><small>Moons</small><div class="overlay-stat-val">${data.stats.moons}</div></div>
+                        <div class="overlay-stat"><small>Radius</small><div class="overlay-stat-val">${data.stats.radius}</div></div>
+                        <div class="overlay-stat"><small>Surface Gravity</small><div class="overlay-stat-val">${data.stats.gravity}</div></div>
+                    </div>
+
+                    <div class="overlay-facts">
+                        <h4>Did You Know?</h4>
+                        <ul>
+                            ${data.funFacts.map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="overlay-facts">
+                        <h4>Key Missions</h4>
+                        <ul>
+                            ${data.missions.map(m => `<li><strong>${m.name}</strong> (${m.year}) — ${m.desc}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="overlay-btn-row">
+                        <a href="planet-details.html?id=${planetId}" class="btn btn-primary">Full Details →</a>
+                        <button class="btn btn-secondary" onclick="closePlanetOverlay()">Close</button>
+                    </div>
+                </div>
+            `;
+
+            // Animate in with GSAP
+            overlay.classList.add('active');
+            closeBtn.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (typeof gsap !== 'undefined') {
+                const orb = content.querySelector('.planet-orb');
+                const info = content.querySelector('.planet-overlay-info');
+                gsap.fromTo(orb,
+                    { scale: 0.2, opacity: 0, rotation: -30 },
+                    { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.4)' }
+                );
+                gsap.fromTo(info,
+                    { x: 60, opacity: 0 },
+                    { x: 0, opacity: 1, duration: 0.6, delay: 0.2, ease: 'power2.out' }
+                );
+            }
+        }
+
+        function closePlanetOverlay() {
+            const overlay = document.getElementById('planetOverlay');
+            const closeBtn = document.getElementById('overlayClose');
+
+            if (typeof gsap !== 'undefined') {
+                gsap.to(overlay, {
+                    opacity: 0, duration: 0.3, ease: 'power2.in',
+                    onComplete: () => {
+                        overlay.classList.remove('active');
+                        overlay.style.opacity = '';
+                        document.body.style.overflow = '';
+                    }
+                });
+            } else {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            closeBtn.classList.remove('active');
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closePlanetOverlay();
+        });
+    </script>
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

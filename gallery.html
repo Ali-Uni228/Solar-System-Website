@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Solar Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Masonry Grid Simulation with CSS Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            grid-auto-rows: 250px;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: #222;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Span 2 rows for tall items simulation */
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, opacity 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            /* Fallback while loading */
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: #fff;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border: 1px solid #333;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-desc {
+            color: #fff;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-title">
+            <h1>Cosmic Gallery</h1>
+            <p>A visual tour of the universe's most breathtaking sights.</p>
+        </section>
+
+        <div class="gallery-filters">
+            <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+            <button class="filter-btn" onclick="filterGallery('planets')">Planets</button>
+            <button class="filter-btn" onclick="filterGallery('nebula')">Nebulae</button>
+            <button class="filter-btn" onclick="filterGallery('missions')">Missions</button>
+            <button class="filter-btn" onclick="filterGallery('galaxies')">Galaxies</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-container">
+            <!-- Items injected via JS -->
+        </div>
+
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="close-lightbox">&times;</span>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <div class="lightbox-desc" id="lightbox-desc"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Solar Explorer.
+        </div>
+    </footer>
+
+    <script src="js/gallery-data.js"></script>
+    <script src="js/discoveries-data.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        const container = document.getElementById('gallery-container');
+
+        function renderGallery(filter) {
+            container.innerHTML = '';
+            // Use solarData.gallery from data.js
+            const items = solarData.gallery;
+
+            items.forEach(item => {
+                if (filter === 'all' || item.type === filter) {
+                    const div = document.createElement('div');
+                    div.className = `gallery-item ${item.tall ? 'tall' : ''}`;
+                    div.onclick = () => openLightbox(item.url, item.title, item.desc);
+
+                    div.innerHTML = `
+                        <img src="${item.url}" class="gallery-img" alt="${item.title}" loading="lazy">
+                        <div class="gallery-caption">
+                            <h4>${item.title}</h4>
+                            <small>${item.desc}</small>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                }
+            });
+        }
+
+        // Initial Render
+        renderGallery('all');
+
+        // Filter Logic
+        function filterGallery(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            // Use event.currentTarget or passed context if needed, but here inline is fine
+            event.target.classList.add('active');
+            renderGallery(type);
+        }
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbDesc = document.getElementById('lightbox-desc');
+
+        function openLightbox(url, title, desc) {
+            lbImg.src = url;
+            lbImg.alt = title;
+            // Reset styles if they were set for placeholders
+            lbImg.style.width = 'auto';
+            lbImg.style.height = 'auto';
+            lbImg.style.background = 'none';
+
+            lbDesc.innerHTML = `<strong style="font-size:1.3rem;display:block;margin-bottom:0.5rem;color:#fff;">${title}</strong><span style="color:#bbb;line-height:1.6;">${desc}</span>`;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox(e) {
+            if (e.target === lightbox || e.target.classList.contains('close-lightbox')) {
+                lightbox.classList.remove('active');
+            }
+        }
+    </script>
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

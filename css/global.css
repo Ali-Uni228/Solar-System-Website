@@ -1,0 +1,494 @@
+/* 
+   --------------------------------------------------------------
+   GLOBAL STYLES & THEME - SOLAR EXPLORER UNIFIED
+   --------------------------------------------------------------
+*/
+
+:root {
+    /* Theme Colors - Deep Space Odyssey */
+    --bg-color: #0b0d17;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent-color: #00d4ff;
+    /* NASA Blue/Cyan */
+    --accent-glow: rgba(0, 212, 255, 0.5);
+    --accent-warm: #f57209;
+    /* Solar Orange */
+    --accent-danger: #ff4757;
+    --accent-success: #2ed573;
+
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    /* Very subtle for cards */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(12px);
+    --nav-bg: rgba(5, 5, 16, 0.85);
+
+    /* Typography */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* 
+    The animated Milky Way background.
+*/
+.bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-image: url('../images/back22.avif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, #000 90%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+/* 
+    NAVIGATION BAR - Unified
+*/
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: var(--nav-bg);
+    backdrop-filter: var(--glass-blur);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    font-family: var(--font-heading);
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #fff;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* Mobile Menu Toggle (Hidden by default on desktop) */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--nav-bg);
+        padding: 2rem;
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* Main Content Wrapper */
+main {
+    padding-top: 6rem;
+    /* Space for fixed nav */
+    min-height: 80vh;
+    animation: fadeIn 0.8s ease-out;
+}
+
+section {
+    padding: 4rem 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    background: linear-gradient(to right, #fff, var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px var(--accent-glow);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Common Components */
+
+/* Glass Card */
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    border-radius: 12px;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.card:hover {
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 2px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    /* Slight round */
+}
+
+.btn-primary {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.btn-primary:hover {
+    background: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.btn-secondary {
+    border-color: var(--text-muted);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    border-color: #fff;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* Footer */
+footer {
+    padding: 4rem 2rem;
+    background: #020205;
+    /* Darker than body */
+    border-top: 1px solid var(--glass-border);
+    margin-top: 4rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+}
+
+.footer-col h4 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links li {
+    list-style: none;
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+    padding-left: 5px;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* ==========================================================
+   SOLAR EXPLORER — ANIMATION ADDITIONS
+   Scroll Reveal, Live Badges, Tilt, Skeleton, Transitions
+   ========================================================== */
+
+/* ── SCROLL REVEAL ──────────────────────────────────────── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── LIVE PULSE DOT ─────────────────────────────────────── */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+  animation: liveDotPulse 1.4s infinite;
+}
+@keyframes liveDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.6); }
+}
+
+/* ── LIVE SECTION HEADER BADGE ──────────────────────────── */
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46, 213, 115, 0.12);
+  color: var(--accent-success);
+  border: 1px solid rgba(46, 213, 115, 0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: livePingBorder 2.2s infinite;
+}
+.live-indicator::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent-success);
+  border-radius: 50%;
+  animation: liveDotPulse 1.4s infinite;
+}
+@keyframes livePingBorder {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(46,213,115,0.35); }
+  50%       { box-shadow: 0 0 0 7px rgba(46,213,115,0); }
+}
+
+/* ── LIVE MISSION CARD ──────────────────────────────────── */
+.live-mission-card { position: relative; overflow: hidden; }
+
+.live-img-wrap {
+  position: relative;
+  height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.live-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.live-img-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.85));
+}
+
+.live-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+.live-tag {
+  font-size: 0.68rem;
+  color: var(--accent-color);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  opacity: 0.75;
+  animation: liveDotPulse 2s infinite;
+}
+
+/* ── SKELETON LOADER ────────────────────────────────────── */
+.skeleton-card { pointer-events: none; }
+.skel {
+  background: rgba(255,255,255,0.05);
+  border-radius: 5px;
+  margin-bottom: 10px;
+  animation: skelShimmer 1.6s ease-in-out infinite;
+}
+.skel-img { width: 100%; height: 130px; border-radius: 8px; margin-bottom: 12px; }
+
+@keyframes skelShimmer {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.75; }
+}
+
+/* ── ENHANCED PLANET CARD ───────────────────────────────── */
+.planet-card {
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+/* ── SECTION DIVIDER ────────────────────────────────────── */
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent-color), transparent);
+  margin: 0 auto 2rem auto;
+}
+
+/* ── GLOWING HEADING ACCENT ─────────────────────────────── */
+.glow-text {
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ── MISSION SECTION HEADER ─────────────────────────────── */
+.missions-section-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.missions-section-head h2 {
+  margin-bottom: 0;
+}
+
+/* ── PAGE TRANSITION HELPERS ────────────────────────────── */
+main {
+  transform-origin: center center;
+}

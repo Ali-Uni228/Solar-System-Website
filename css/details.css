@@ -1,0 +1,128 @@
+/* 
+   DETAILS FEATURE STYLES
+   Styles for the "Planet Details" overlay view.
+   This uses the heavy "Light Glass" card look.
+*/
+
+#planet-detail-view {
+    display: none;
+    /* Hidden by default */
+    background: var(--glass-bg);
+    /* The big white glass card */
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 1.5rem;
+    /* Rounded corners */
+    padding: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: var(--glass-shadow);
+    color: var(--text-color);
+    /* Dark text */
+}
+
+/* Button to go back */
+.back-btn {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: var(--text-color);
+    /* Dark button */
+    border: none;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+/* Layout for the detail content (Visual Left, Text Right) */
+.detail-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    /* Text gets slightly more space */
+    gap: 3rem;
+    margin-top: 3rem;
+    /* Space for the back button */
+    align-items: center;
+}
+
+/* Large Planet Circle Animation */
+.big-planet-visual {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    /* Inner shadow gives it 3D depth */
+    box-shadow: inset -40px -40px 80px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin: 0 auto;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Key Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.05);
+    /* Very light gray bg for stats */
+    padding: 1.2rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #666;
+    /* Muted label */
+    margin-bottom: 0.3rem;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    /* Extra bold for values */
+    color: #000;
+}
+
+/* Responsive adjustments */
+@media (max-width: 850px) {
+    .detail-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+        /* Keep stats readable */
+    }
+}

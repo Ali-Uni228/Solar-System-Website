@@ -1,0 +1,22 @@
+
+# Editor / IDE folders
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# In case a bundler/package manager is added later
+node_modules/
+package-lock.json
+dist/
+build/
+
+# Env files (in case an API key is added later, e.g. NASA API key)
+.env
+.env.local

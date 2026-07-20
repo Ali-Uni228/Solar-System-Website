@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading... | Solar Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/planets-animated.css">
+    <style>
+        .hero-orb {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            margin: 0 auto 2rem auto;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Stats Grid */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+            font-family: var(--font-heading);
+        }
+
+        /* Mission & Facts Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge.ongoing {
+            background: var(--accent-success);
+            color: #000;
+        }
+
+        .badge.completed {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .badge.upcoming {
+            background: var(--accent-warm);
+            color: #000;
+        }
+
+        .badge.failed {
+            background: var(--accent-danger);
+            color: #fff;
+        }
+
+        ul.fact-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        ul.fact-list li::before {
+            content: '•';
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 1.2rem;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html" class="active">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <a href="planets.html" style="color: var(--text-muted); font-size: 0.9rem;">← Back to Planets</a>
+        </div>
+
+        <section id="hero" style="text-align: center; padding-top: 0;">
+            <div id="planet-orb-container" style="position: relative; display: inline-block; margin-bottom: 2rem;">
+                <div class="hero-orb planet-orb"></div>
+            </div>
+            <h1 id="planet-name" style="font-size: 4rem; margin-bottom: 0.5rem;">Planet Name</h1>
+            <h4 id="planet-type" style="color: var(--accent-color); letter-spacing: 4px;">TYPE</h4>
+            <p id="planet-desc" style="max-width: 700px; margin: 2rem auto; font-size: 1.1rem; line-height: 1.8;">
+                Description goes here...
+            </p>
+        </section>
+
+        <section id="basics">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <small>Distance (Sun)</small>
+                    <div id="stat-distance" class="stat-value">-</div>
+                </div>
+                <div class="stat-card">
+                    <small>Year Length</small>
+                    <div id="stat-year" class="stat-value">-</div>
+                </div>
+                <div class="stat-card">
+                    <small>Day Length</small>
+                    <div id="stat-day" class="stat-value">-</div>
+                </div>
+                <div class="stat-card">
+                    <small>Moons</small>
+                    <div id="stat-moons" class="stat-value">-</div>
+                </div>
+                <div class="stat-card">
+                    <small>Radius</small>
+                    <div id="stat-radius" class="stat-value">-</div>
+                </div>
+                <div class="stat-card">
+                    <small>Gravity</small>
+                    <div id="stat-gravity" class="stat-value">-</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="content-grid">
+                <!-- Missions -->
+                <div>
+                    <h3 class="section-title" style="text-align: left; font-size: 2rem;">Key Missions</h3>
+                    <div id="mission-list" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div>
+                    <div class="card" style="border-top: 4px solid var(--accent-warm);">
+                        <h3 style="margin-bottom: 1.5rem;">Did You Know?</h3>
+                        <ul id="fact-list" class="fact-list">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Solar Explorer.
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script src="js/gallery-data.js"></script>
+    <script src="js/discoveries-data.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

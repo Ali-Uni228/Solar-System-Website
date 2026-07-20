@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missions | Solar Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .mission-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .mission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission-title {
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ongoing {
+            background: var(--accent-success);
+            color: #0b0d17;
+        }
+
+        .completed {
+            background: var(--accent-color);
+            color: #0b0d17;
+        }
+
+        .upcoming {
+            background: var(--accent-warm);
+            color: #0b0d17;
+        }
+
+        .mission-meta {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .mission-desc {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── LIVE SECTION ──────────────────────────────── */
+        #live-missions-section {
+            margin-bottom: 0;
+        }
+
+        #live-missions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        /* ── REFRESH BUTTON ────────────────────────────── */
+        .refresh-btn {
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            color: var(--accent-color);
+            padding: 0.45rem 1.1rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: var(--font-heading);
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .refresh-btn:hover {
+            background: rgba(0, 212, 255, 0.18);
+        }
+
+        /* ── SECTION SEPARATOR ─────────────────────────── */
+        .section-sep {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin: 0;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0f1128, #1a1a3e, #0d1b2a);
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 650px;
+            box-shadow: 0 0 80px rgba(0, 212, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            color: #fff;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-label {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 1rem;
+            display: block;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html">Planets</a>
+            <a href="missions.html" class="active">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Page Title -->
+        <section class="section-title" style="padding-bottom:1rem;">
+            <h1>Space Missions</h1>
+            <p>From historic first steps to future endeavors.</p>
+        </section>
+
+        <!-- ══ LIVE MISSION FEED ══════════════════════════════ -->
+        <section id="live-missions-section">
+            <div class="missions-section-head">
+                <h2 style="font-size:1.6rem;margin-bottom:0;">Live Launch Feed</h2>
+                <div class="live-indicator">Live</div>
+                <span id="live-ts" style="font-size:0.75rem;color:#555;margin-left:auto;"></span>
+                <button class="refresh-btn" onclick="window.liveRefresh && window.liveRefresh()">⟳ Refresh</button>
+            </div>
+            <div id="live-missions-container">
+                <!-- Populated by missions-live.js -->
+            </div>
+        </section>
+
+        <hr class="section-sep" style="margin: 3rem 8%;">
+
+        <!-- ══ HISTORICAL / STATIC MISSIONS ══════════════════ -->
+        <section>
+            <div class="missions-section-head">
+                <h2 style="font-size:1.6rem;margin-bottom:0;">Historical Missions</h2>
+            </div>
+            <div id="missions-container" class="mission-grid">
+                <!-- Populated by data.js + inline JS -->
+            </div>
+        </section>
+
+        <!-- Mission Details Modal -->
+        <div id="mission-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Solar Explorer.</div>
+    </footer>
+
+    <script src="js/gallery-data.js"></script>
+    <script src="js/discoveries-data.js"></script>
+    <script src="js/data.js"></script>
+
+    <script>
+        /* ── STATIC MISSIONS ─────────────────────────────── */
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        const modal = document.getElementById('mission-modal');
+        const modalBody = document.getElementById('modal-body');
+        const closeBtn = document.querySelector('.close-modal');
+
+        function closeModal() {
+            if (typeof gsap !== 'undefined') {
+                gsap.to('.modal-content', {
+                    scale: 0.85, opacity: 0, duration: 0.25, ease: 'power2.in',
+                    onComplete: () => { modal.classList.remove('show'); modal.style.display = 'none'; }
+                });
+            } else {
+                modal.classList.remove('show'); modal.style.display = 'none';
+            }
+        }
+        if (closeBtn) closeBtn.onclick = closeModal;
+        window.onclick = e => { if (e.target === modal) closeModal(); };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        function openMissionModal(mission) {
+            modalBody.innerHTML = `
+                <h2 style="font-size:1.8rem;margin-bottom:.5rem;color:var(--accent-color);font-family:var(--font-heading);">${mission.name}</h2>
+                <div style="margin-bottom:1.5rem;">
+                    <span class="badge ${mission.status.toLowerCase()}">${mission.status}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;background:rgba(0,0,0,.25);padding:1.2rem;border-radius:10px;border:1px solid rgba(255,255,255,0.05);">
+                    <div>
+                        <span class="modal-label">Launch Year</span>
+                        <div style="font-size:1.1rem;margin-top:0.3rem;">${mission.year}</div>
+                    </div>
+                    <div>
+                        <span class="modal-label">Agency</span>
+                        <div style="font-size:1.1rem;margin-top:0.3rem;">${mission.agency || 'Unknown'}</div>
+                    </div>
+                    <div style="grid-column:span 2;">
+                        <span class="modal-label">Target</span>
+                        <div style="font-size:1.1rem;margin-top:0.3rem;">${mission.planet}</div>
+                    </div>
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <span class="modal-label">Objective</span>
+                    <p style="font-style:italic;border-left:3px solid var(--accent-color);padding-left:12px;color:#ddd;margin-top:0.5rem;line-height:1.7;">${mission.objective || 'Exploration and scientific research.'}</p>
+                </div>
+                <div>
+                    <span class="modal-label">Description</span>
+                    <p style="line-height:1.7;color:#ccc;margin-top:0.5rem;">${mission.fullDesc || mission.desc}</p>
+                </div>
+            `;
+            modal.style.display = 'flex';
+            modal.classList.add('show');
+            if (typeof gsap !== 'undefined') {
+                gsap.fromTo('.modal-content',
+                    { scale: 0.7, opacity: 0, y: 40 },
+                    { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'back.out(1.3)' }
+                );
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('missions-container');
+
+            let allMissions = [];
+            if (typeof solarData !== 'undefined') {
+                Object.values(solarData.planets).forEach(planet => {
+                    planet.missions.forEach(m => allMissions.push({ ...m, planet: planet.name }));
+                });
+            }
+
+            // Bonus: well-known non-planet missions
+            allMissions.push(
+                { name: "James Webb", year: "2021", status: "Ongoing", agency: "NASA/ESA/CSA", objective: "Observe the first galaxies formed after the Big Bang.", desc: "Observing the universe in infrared.", fullDesc: "The James Webb Space Telescope is the largest optical telescope in space, designed to see objects 100x fainter than Hubble.", planet: "Deep Space" },
+                { name: "Voyager 1", year: "1977", status: "Ongoing", agency: "NASA", objective: "Extend exploration to the outer limits.", desc: "First human-made object in interstellar space.", fullDesc: "Voyager 1 confirmed the existence of the heliopause and is currently in interstellar space, over 23 billion km from Earth.", planet: "Interstellar" },
+                { name: "Apollo 11", year: "1969", status: "Completed", agency: "NASA", objective: "Crewed lunar landing and safe return.", desc: "First humans to land on the Moon.", fullDesc: "Neil Armstrong and Buzz Aldrin landed on the Moon on July 20, 1969. A defining moment in human history.", planet: "Moon" }
+            );
+
+            allMissions.sort((a, b) => parseInt(b.year) - parseInt(a.year));
+
+            allMissions.forEach(mission => {
+                const card = document.createElement('div');
+                card.className = 'mission-card';
+                card.innerHTML = `
+                    <div class="mission-header">
+                        <h3 class="mission-title">${mission.name}</h3>
+                        <span class="badge ${mission.status.toLowerCase()}">${mission.status}</span>
+                    </div>
+                    <div class="mission-meta">
+                        <span>📅 ${mission.year}</span>
+                        <span>📍 ${mission.planet}</span>
+                    </div>
+                    <p class="mission-desc">${mission.desc}</p>
+                    <button class="btn btn-secondary view-details-btn" style="font-size:.8rem;padding:.5rem 1rem;">View Details</button>
+                `;
+                card.querySelector('.view-details-btn').onclick = () => openMissionModal(mission);
+                container.appendChild(card);
+            });
+        });
+    </script>
+
+    <!-- Live missions feed -->
+    <script src="js/missions-live.js"></script>
+
+    <!-- Expose refresh globally for the button -->
+    <script>
+        window.liveRefresh = function () {
+            const container = document.getElementById('live-missions-container');
+            if (container) container.innerHTML = '';
+            // Re-trigger the module load by dispatching a custom event
+            const evt = new Event('DOMContentLoaded');
+            // missions-live.js listens to DOMContentLoaded, so we call its loader directly
+            // Since IIFE, we need a slight workaround: just reload the section via fetch
+            fetch('https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=5&format=json')
+                .then(r => r.json()).then(d => {
+                    container.innerHTML = '';
+                    (d.results || []).forEach(l => {
+                        // rebuild cards inline (simplified)
+                        const card = document.createElement('div');
+                        card.className = 'mission-card live-mission-card';
+                        const status = l.status?.name || 'Unknown';
+                        const cls = status.includes('Success') ? 'completed' : status.includes('Flight') ? 'ongoing' : 'upcoming';
+                        card.innerHTML = `
+                            <div class="live-badge-row">
+                                <span class="badge ${cls}">${status}</span>
+                                <span class="live-tag">● LIVE DATA</span>
+                            </div>
+                            <h3 class="mission-title" style="font-size:1rem;margin-top:.75rem;">${l.mission?.name || l.name}</h3>
+                            <div class="mission-meta"><span>📅 ${new Date(l.net).toLocaleDateString()}</span><span>🚀 ${l.rocket?.configuration?.name || 'TBD'}</span></div>
+                            <p style="font-size:.85rem;color:#bbb;">${(l.mission?.description || 'No description.').slice(0, 140)}…</p>
+                        `;
+                        container.appendChild(card);
+                    });
+                    const ts = document.getElementById('live-ts');
+                    if (ts) ts.textContent = 'Updated ' + new Date().toLocaleTimeString();
+                }).catch(() => { });
+        };
+    </script>
+
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

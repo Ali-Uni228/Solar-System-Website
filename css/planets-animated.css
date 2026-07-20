@@ -1,0 +1,383 @@
+/* 
+    ANIMATED PLANETS STYLES
+    High-quality CSS-based planets with textures and atmosphere.
+*/
+
+:root {
+    --orb-size: 150px;
+}
+
+.planet-orb {
+    position: relative;
+    width: var(--orb-size);
+    height: var(--orb-size);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: inset -20px -20px 50px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(0, 0, 0, 0.5);
+    background-size: cover;
+    animation: rotate-planet 40s linear infinite;
+    transform-style: preserve-3d;
+}
+
+/* Larger orb for details page */
+.hero-orb.planet-orb {
+    --orb-size: 300px;
+}
+
+/* Small orb utility */
+.small-orb {
+    --orb-size: 50px;
+}
+
+.planet-orb::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: inset 10px 10px 20px rgba(255, 255, 255, 0.2),
+        inset -10px -10px 30px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+@keyframes rotate-planet {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 200% 0;
+    }
+}
+
+/* Specific Planet Textures & Atmospheres */
+
+/* Mercury */
+.planet-mercury {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_mercury.jpg');
+    background-color: #A5A5A5;
+    box-shadow: inset -20px -20px 50px #000, 0 0 10px rgba(165, 165, 165, 0.2);
+}
+
+/* Venus */
+.planet-venus {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg');
+    background-color: #E3BB76;
+    box-shadow: inset -20px -20px 50px #000, 0 0 25px rgba(227, 187, 118, 0.4);
+}
+
+/* Earth */
+.planet-earth {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg');
+    background-color: #4F86F7;
+    box-shadow: inset -20px -20px 50px #000, 0 0 30px rgba(79, 134, 247, 0.5);
+}
+
+/* Mars */
+.planet-mars {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_mars.jpg');
+    background-color: #FF6B6B;
+    box-shadow: inset -20px -20px 50px #000, 0 0 20px rgba(255, 107, 107, 0.4);
+}
+
+/* Jupiter */
+.planet-jupiter {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg');
+    background-color: #D4A373;
+    box-shadow: inset -20px -20px 50px #000, 0 0 30px rgba(212, 163, 115, 0.3);
+}
+
+/* Saturn */
+.planet-saturn {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_saturn.jpg');
+    background-color: #E0C36D;
+    box-shadow: inset -20px -20px 50px #000, 0 0 25px rgba(224, 195, 109, 0.3);
+}
+
+/* Ring for Saturn — realistic 3D tilted ring */
+.planet-img-container {
+    position: relative;
+}
+
+.saturn-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translate(-50%, -50%) rotateX(72deg) rotateZ(-15deg);
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            transparent 36%,
+            rgba(194, 166, 98, 0.05) 37%,
+            rgba(194, 166, 98, 0.25) 39%,
+            rgba(210, 180, 100, 0.35) 41%,
+            rgba(224, 195, 109, 0.30) 43%,
+            rgba(200, 170, 90, 0.15) 44%,
+            transparent 44.5%,
+            rgba(200, 175, 100, 0.20) 45%,
+            rgba(224, 200, 130, 0.40) 46%,
+            rgba(230, 210, 150, 0.35) 48%,
+            rgba(210, 185, 110, 0.30) 50%,
+            transparent 50.5%);
+    box-shadow: 0 0 15px rgba(224, 195, 109, 0.08);
+    animation: ring-shimmer 8s ease-in-out infinite alternate;
+}
+
+.saturn-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            transparent 30%,
+            rgba(180, 155, 85, 0.08) 31%,
+            rgba(190, 165, 95, 0.18) 33%,
+            rgba(200, 175, 105, 0.22) 35%,
+            transparent 36%);
+}
+
+.saturn-ring::after {
+    content: '';
+    position: absolute;
+    inset: -8%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            transparent 51%,
+            rgba(180, 155, 85, 0.12) 52%,
+            rgba(200, 180, 120, 0.18) 53%,
+            rgba(190, 170, 100, 0.10) 55%,
+            transparent 56%);
+}
+
+@keyframes ring-shimmer {
+    0% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.hero-orb+.saturn-ring {
+    width: 520px;
+    height: 520px;
+}
+
+/* On planet cards, ensure ring overlaps correctly */
+.planet-card .saturn-ring {
+    z-index: 1;
+}
+
+/* Uranus */
+.planet-uranus {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_uranus.jpg');
+    background-color: #7DE3F4;
+    box-shadow: inset -20px -20px 50px #000, 0 0 30px rgba(125, 227, 244, 0.4);
+}
+
+/* Neptune */
+.planet-neptune {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_neptune.jpg');
+    background-color: #3E64FF;
+    box-shadow: inset -20px -20px 50px #000, 0 0 35px rgba(62, 100, 255, 0.5);
+}
+
+/* Dwarf Planets */
+.planet-pluto {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_moon.jpg');
+    background-color: #D1B894;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 15px rgba(209, 184, 148, 0.3);
+}
+
+.planet-ceres {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_moon.jpg');
+    background-color: #A0A0A0;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 10px rgba(140, 140, 140, 0.3);
+}
+
+.planet-haumea {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_moon.jpg');
+    background-color: #E6E6E6;
+    background-blend-mode: multiply;
+    background-size: cover;
+    transform: scaleX(1.3) scaleY(0.8) rotate(15deg);
+    /* Oblong shape */
+    box-shadow: inset -15px -15px 40px #000, 0 0 10px rgba(217, 217, 217, 0.3);
+}
+
+.planet-makemake {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_mars.jpg');
+    background-color: #B5653D;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 15px rgba(181, 101, 61, 0.3);
+}
+
+.planet-eris {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_moon.jpg');
+    background-color: #FFFFFF;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 20px rgba(230, 230, 230, 0.4);
+}
+
+.planet-sedna {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_mars.jpg');
+    background-color: #8c2d2d;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 20px rgba(140, 45, 45, 0.4);
+}
+
+.planet-quaoar {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_mercury.jpg');
+    background-color: #806040;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 20px rgba(128, 96, 64, 0.4);
+}
+
+/* Exoplanets */
+.planet-kepler186f {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg');
+    background-color: #A34949;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 25px rgba(163, 73, 73, 0.4);
+}
+
+.planet-proximab {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_mercury.jpg');
+    background-color: #5C4A6E;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 20px rgba(92, 74, 110, 0.4);
+}
+
+.planet-trappist1e {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg');
+    background-color: #4C6F8C;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 25px rgba(76, 111, 140, 0.4);
+}
+
+.planet-55cancrie {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg');
+    background-color: #ff3300;
+    background-blend-mode: color-burn;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 35px rgba(255, 51, 0, 0.6);
+}
+
+.planet-wasp12b {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg');
+    background-color: #2b2b2b;
+    background-blend-mode: multiply;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 35px rgba(43, 43, 43, 0.5);
+}
+
+.planet-hd189733b {
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg');
+    background-color: #1a1aff;
+    background-blend-mode: overlay;
+    background-size: cover;
+    box-shadow: inset -20px -20px 50px #000, 0 0 35px rgba(26, 26, 255, 0.5);
+}
+
+/* Hover Effect Enhancement */
+.planet-card:hover .planet-orb {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+    box-shadow: inset -10px -10px 30px #000, 0 0 40px var(--accent-glow);
+}
+
+/* Sun Fireball Effect */
+.sun-fireball {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background-image: url('https://www.solarsystemscope.com/textures/download/2k_sun.jpg');
+    background-size: cover;
+    box-shadow:
+        inset 0 0 50px #ff4500,
+        0 0 50px #ff8c00,
+        0 0 100px #ff4500;
+    animation: rotate-sun 60s linear infinite, sun-flare 4s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+.sun-corona-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 350px;
+    pointer-events: none;
+}
+
+.sun-corona-container::before,
+.sun-corona-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.4) 0%, transparent 70%);
+    filter: blur(20px);
+    animation: corona-pulse 4s ease-in-out infinite alternate;
+}
+
+.sun-corona-container::after {
+    animation-delay: -2s;
+    background: radial-gradient(circle, rgba(255, 69, 0, 0.3) 0%, transparent 70%);
+}
+
+@keyframes rotate-sun {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes sun-flare {
+    0% {
+        transform: scale(1);
+        box-shadow: inset 0 0 50px #ff4500, 0 0 50px #ff8c00, 0 0 100px #ff4500;
+    }
+
+    100% {
+        transform: scale(1.05);
+        box-shadow: inset 0 0 70px #ff4500, 0 0 80px #ff8c00, 0 0 150px #ff4500;
+    }
+}
+
+@keyframes corona-pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}

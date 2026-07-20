@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System | Solar Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/planets-animated.css">
+    <style>
+        /* Sun Section Specifics - Simplified as styles are now in planets-animated.css */
+        #the-sun {
+            padding: 4rem 0;
+            background: radial-gradient(circle at center, rgba(255, 69, 0, 0.1) 0%, transparent 70%);
+        }
+
+        /* Timeline / Linear Overview */
+        .system-timeline {
+            display: flex;
+            overflow-x: auto;
+            padding: 2rem 0;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .timeline-item {
+            flex: 0 0 150px;
+            text-align: center;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .timeline-orb {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+            background-color: #888;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="solar-system.html" class="active">Solar System</a>
+            <a href="planets.html">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-title">
+            <h1>The Solar System</h1>
+            <p style="color: #ffffff; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                Our solar system consists of our star, the Sun, and everything bound to it by gravity — planets, dwarf
+                planets, moons, asteroids, and comets.
+            </p>
+        </section>
+
+        <!-- The Sun -->
+        <section id="the-sun" style="text-align: center;">
+            <div class="card" style="max-width: 900px; margin: 0 auto; overflow: visible;">
+                <div
+                    style="position: relative; height: 350px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                    <div class="sun-corona-container"></div>
+                    <div class="sun-fireball"></div>
+                </div>
+                <h2>The Sun</h2>
+                <p style="color: #ee0606;">
+                    The heart of our solar system. A yellow dwarf star that contains 99.86% of the system's mass.
+                    Its gravity holds everything together, from the biggest planets to the smallest debris.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem;">
+                    <div>
+                        <h4>Type</h4>
+                        <p>Yellow Dwarf</p>
+                    </div>
+                    <div>
+                        <h4>Surface Temp</h4>
+                        <p>5,500°C</p>
+                    </div>
+                    <div>
+                        <h4>Age</h4>
+                        <p>4.6 Billion Years</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Planets Overview -->
+        <section id="planets-overview">
+            <h2 class="section-title">Planetary Overview</h2>
+            <div class="system-timeline">
+                <!-- Mercury -->
+                <a href="planet-details.html?id=mercury" class="timeline-item">
+                    <div class="planet-orb planet-mercury small-orb"
+                        style="margin: 0 auto 1rem auto; --orb-size: 30px;"></div>
+                    <h4>Mercury</h4>
+                </a>
+                <!-- Venus -->
+                <a href="planet-details.html?id=venus" class="timeline-item">
+                    <div class="planet-orb planet-venus small-orb" style="margin: 0 auto 1rem auto; --orb-size: 40px;">
+                    </div>
+                    <h4>Venus</h4>
+                </a>
+                <!-- Earth -->
+                <a href="planet-details.html?id=earth" class="timeline-item">
+                    <div class="planet-orb planet-earth small-orb" style="margin: 0 auto 1rem auto; --orb-size: 42px;">
+                    </div>
+                    <h4>Earth</h4>
+                </a>
+                <!-- Mars -->
+                <a href="planet-details.html?id=mars" class="timeline-item">
+                    <div class="planet-orb planet-mars small-orb" style="margin: 0 auto 1rem auto; --orb-size: 35px;">
+                    </div>
+                    <h4>Mars</h4>
+                </a>
+                <!-- Jupiter -->
+                <a href="planet-details.html?id=jupiter" class="timeline-item">
+                    <div class="planet-orb planet-jupiter small-orb"
+                        style="margin: 0 auto 1rem auto; --orb-size: 80px;"></div>
+                    <h4>Jupiter</h4>
+                </a>
+                <!-- Saturn -->
+                <a href="planet-details.html?id=saturn" class="timeline-item" style="position: relative;">
+                    <div class="planet-orb planet-saturn small-orb" style="margin: 0 auto 1rem auto; --orb-size: 70px;">
+                    </div>
+                    <div class="saturn-ring" style="width: 130px; height: 20px;"></div>
+                    <h4>Saturn</h4>
+                </a>
+                <!-- Uranus -->
+                <a href="planet-details.html?id=uranus" class="timeline-item">
+                    <div class="planet-orb planet-uranus small-orb" style="margin: 0 auto 1rem auto; --orb-size: 60px;">
+                    </div>
+                    <h4>Uranus</h4>
+                </a>
+                <!-- Neptune -->
+                <a href="planet-details.html?id=neptune" class="timeline-item">
+                    <div class="planet-orb planet-neptune small-orb"
+                        style="margin: 0 auto 1rem auto; --orb-size: 58px;"></div>
+                    <h4>Neptune</h4>
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="planets.html" class="btn btn-primary">Explorer All Planets</a>
+            </div>
+        </section>
+
+        <!-- Other Objects -->
+        <section id="other-objects">
+            <h2 class="section-title">Beyond the Planets</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="card">
+                    <h3>Asteroid Belt</h3>
+                    <p>A region between Mars and Jupiter containing millions of rocky asteroids.</p>
+                </div>
+                <div class="card">
+                    <h3>Kuiper Belt</h3>
+                    <p>A donut-shaped ring of icy bodies beyond Neptune, home to Pluto.</p>
+                </div>
+                <div class="card">
+                    <h3>Oort Cloud</h3>
+                    <p>The theoretical shell of icy objects surrounding the entire solar system.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Solar Explorer.
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+    </script>
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

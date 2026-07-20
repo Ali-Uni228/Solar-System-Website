@@ -1,0 +1,519 @@
+/* ==========================================================================
+   COMPARE PAGE STYLES
+   Sci-Fi HUD styling with Deep Space Nebula Background.
+   ==========================================================================
+*/
+
+/* 1. LAYOUT GRID */
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+    /* Keeps content above the nebula */
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 768px) {
+    .compare-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 2. THE "VS" BADGE (Glowing Orb) */
+.vs-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, var(--accent-warm), #b34e00);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #fff;
+    z-index: 10;
+    box-shadow: 0 0 30px rgba(245, 114, 9, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: vsPulse 2s infinite alternate;
+}
+
+@keyframes vsPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 30px rgba(245, 114, 9, 0.6);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 0 0 50px rgba(245, 114, 9, 0.9);
+    }
+}
+
+/* 3. SCI-FI DROPDOWNS */
+.planet-selector {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--accent-color);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+    appearance: none;
+    -webkit-appearance: none;
+    /* Custom Arrow Icon */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364ffda%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem top 50%;
+    background-size: 0.8rem auto;
+}
+
+.planet-selector:hover,
+.planet-selector:focus {
+    border-color: var(--accent-color);
+    background-color: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 15px rgba(100, 255, 218, 0.2);
+}
+
+.planet-selector option {
+    background-color: #050510;
+    color: #fff;
+}
+
+/* 4. STATS ROWS (HUD List) */
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.stat-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent-color);
+}
+
+.stat-label {
+    color: #aaa;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* 4.1 PLANET DISPLAY */
+.planet-display {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    padding: 2rem 0;
+    background: radial-gradient(circle at center, rgba(100, 255, 218, 0.05) 0%, transparent 70%);
+}
+
+.planet-visual-wrapper {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    /* Space for ring */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.planet-visual-wrapper .saturn-ring {
+    width: 320px !important;
+    height: 60px !important;
+}
+
+.planet-display h2 {
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    margin-top: 1rem;
+}
+
+/* 5. BACKGROUND - MOVING NEBULA & GRID */
+.bg-container {
+    background-color: #020205 !important;
+
+    /* Layer 1: Cyber Grid, Layer 2: Nebula Clouds */
+    background-image:
+        linear-gradient(rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 20% 80%, rgba(68, 12, 124, 0.3), transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(11, 88, 105, 0.3), transparent 50%);
+
+    background-size:
+        50px 50px,
+        50px 50px,
+        100% 100%,
+        100% 100%;
+
+    animation: nebulaPulse 15s ease-in-out infinite alternate;
+}
+
+/* Star Twinkle Effect */
+.bg-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 10% 10%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, white, transparent),
+        radial-gradient(2px 2px at 80% 80%, white, transparent);
+    background-size: 500px 500px;
+    opacity: 0.6;
+    animation: starTwinkle 4s infinite ease-in-out;
+}
+
+@keyframes nebulaPulse {
+    0% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+    100% {
+        filter: brightness(1.2);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes starTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.nav-links {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    font-size: 12px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    border-color: #00AAFF;
+    /* Cyan glow */
+    text-shadow: 0 0 10px #00AAFF;
+}
+
+/* Pushes the title down */
+.page-title {
+    margin-top: 10rem;
+    /* Adjust this number to move it further down */
+    margin-bottom: 6rem;
+}
+
+nav {
+    position: sticky;
+    top: -20px;
+    /* Moves the bar 20px down from the top of the browser */
+    margin: 0 rem;
+    /* Adds space on the left and right */
+    border-radius: 16px;
+    /* Rounds the corners to make it look like a floating capsule */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* Adds a nice border */
+}
+
+.bg-container {
+    z-index: -1;
+}
+
+/* ==========================================================================
+   UNIFIED STYLESHEET
+   Merges Global, Theme, and Feature styles into one cohesive Space Theme.
+   ==========================================================================
+*/
+
+/* 1. VARIABLES & THEME SETUP */
+:root {
+    /* Core Colors - Dark Space Theme */
+    --bg-color: #050510;
+    --text-color: #ffffff;
+    --accent-color: #64ffda;
+    /* Cyan/Teal for sci-fi feel */
+    --accent-warm: #f57209;
+    /* Orange for Sun/Warm elements */
+
+    /* Glassmorphism settings */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Typography */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Transitions */
+    --transition: all 0.3s ease;
+}
+
+/* 2. RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 3. BACKGROUND */
+.bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    pointer-events: none;
+}
+
+/* 4. NAVIGATION (Glass Bar) */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5, 5, 16, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-btn {
+    cursor: pointer;
+    color: #ccc;
+    transition: var(--transition);
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: var(--accent-color);
+}
+
+/* 5. SHARED LAYOUT & COMPONENTS */
+main {
+    padding: 2rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 1s ease;
+}
+
+/* Generic Glass Card */
+.card-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.card-glass:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+/* 6. HOME FEATURE: SOLAR SYSTEM VIEW */
+#solar-system-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.page-title {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle {
+    margin-bottom: 3rem;
+    color: #aaa;
+}
+
+/* The Sun Container - Interactive */
+.sun-container {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #ffd700, #ff8c00);
+    border-radius: 50%;
+    box-shadow: 0 0 60px #ff8c00;
+    margin: 0 auto 4rem auto;
+    position: relative;
+    cursor: pointer;
+    animation: sunPulse 4s infinite alternate;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sun-container:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 100px #fdb813;
+}
+
+/* Tooltip */
+.sun-container::after {
+    content: 'Click to Inspect';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+}
+
+.sun-container:hover::after {
+    opacity: 1;
+}
+
+/* Planets Grid */
+.planets-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+    width: 100%;
+}
+
+.planet-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.planet-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.planet-visual {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.8);
+}
+
+.planet-name {
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* 7. ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sunPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 60px #ff8c00;
+    }
+
+    100% {
+        transform: scale(1.05);
+        box-shadow: 0 0 100px #ff8c00;
+    }
+}

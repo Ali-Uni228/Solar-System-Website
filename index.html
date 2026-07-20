@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/planets-animated.css">
+    <style>
+        /* Landing Page Specific Animations */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to bottom, #fff, #aaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 3s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+            }
+
+            100% {
+                text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: slideUp 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mission Preview Cards */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+
+        /* 3D Model Placeholder (Sphere) */
+        .planet-sphere {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #4F86F7, #000);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: 0 0 30px rgba(79, 134, 247, 0.3);
+            transition: transform 1s ease;
+        }
+
+        .card:hover .planet-sphere {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Three.js Canvas Background */
+        #webgl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <canvas id="webgl-canvas"></canvas>
+    <div class="bg-container" style="opacity: 0.3; background: transparent;"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main id="content-container" style="padding-top: 0;"> <!-- Full height hero -->
+
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1 class="hero-title">EXPLORE THE UNIVERSE</h1>
+            <p class="hero-subtitle">Journey through the cosmos, discover new worlds, and witness the future of space
+                exploration.</p>
+            <div>
+                <a href="planets.html" class="btn btn-primary">Start Journey</a>
+                <a href="about.html" class="btn btn-secondary" style="margin-left: 1rem;">Learn More</a>
+            </div>
+        </section>
+
+        <!-- Solar System Preview -->
+        <section id="solar-preview">
+            <h2 class="section-title">Our Neighborhood</h2>
+            <div class="card" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <div class="planet-orb planet-earth" style="margin: 0 auto 1.5rem auto; --orb-size: 150px;"></div>
+                <h3>The Solar System</h3>
+                <p>Home to 8 planets, 5 dwarf planets, and billions of smaller bodies. Explore the giants of our system.
+                </p>
+                <a href="solar-system.html" class="btn btn-primary" style="margin-top: 1rem;">View Solar System</a>
+            </div>
+        </section>
+
+        <!-- Featured Missions -->
+        <section id="featured-missions">
+            <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 2rem;">
+                <h2 class="section-title" style="margin-bottom: 0;">Featured Missions</h2>
+                <a href="missions.html" style="color: var(--accent-color);">View All -></a>
+            </div>
+
+            <div class="preview-grid">
+                <div class="card">
+                    <div style="color: var(--accent-success); font-weight: bold; margin-bottom: 0.5rem;">ONGOING</div>
+                    <h3>Artemis II</h3>
+                    <p>NASA's mission to return humans to the lunar orbit, paving the way for future Mars exploration.
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="color: var(--accent-success); font-weight: bold; margin-bottom: 0.5rem;">ONGOING</div>
+                    <h3>James Webb</h3>
+                    <p>Unfolding the universe's history from the Big Bang to alien planet formation.</p>
+                </div>
+                <div class="card">
+                    <div style="color: var(--accent-success); font-weight: bold; margin-bottom: 0.5rem;">ONGOING</div>
+                    <h3>Perseverance</h3>
+                    <p>Seeking signs of ancient life and collecting rock samples on the Red Planet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats / discoveries teaser -->
+        <section id="stats">
+            <div class="preview-grid" style="text-align: center;">
+                <div class="card">
+                    <div class="stat-number">5,500+</div>
+                    <p>Exoplanets Confirmed</p>
+                </div>
+                <div class="card">
+                    <div class="stat-number">230+</div>
+                    <p>Solar System Moons</p>
+                </div>
+                <div class="card">
+                    <div class="stat-number">1.3M</div>
+                    <p>Earths fit in Sun</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+                <p style="margin-top: 1rem;">Your gateway to the cosmos. Educational, interactive, and inspiring.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Learn</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="discoveries.html">Latest News</a></li>
+                    <li><a href="solar-system.html">Solar System Map</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Solar Explorer Team. Detailed Data courtesy of NASA & ESA.
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('.nav-links');
+            nav.classList.toggle('active');
+        }
+    </script>
+    <script src="js/data.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/transition.js"></script>
+</body>
+
+</html>

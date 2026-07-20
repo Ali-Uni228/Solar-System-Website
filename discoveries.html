@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discoveries | Solar Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .news-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .news-item:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-color);
+        }
+
+        .news-visual {
+            min-width: 300px;
+            background: linear-gradient(45deg, #111, #222);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 2rem;
+        }
+
+        .news-date {
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .news-category-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .news-item {
+                flex-direction: column;
+            }
+
+            .news-visual {
+                min-height: 200px;
+                min-width: auto;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html" class="active">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-title">
+            <h1>Scientific Discoveries</h1>
+            <p>Uncovering the secrets of the universe, one finding at a time.</p>
+        </section>
+
+        <div style="display:flex;justify-content:center;gap:0.8rem;margin-bottom:2rem;flex-wrap:wrap;padding:0 8%;">
+            <button class="filter-btn active" onclick="filterDisc('all',this)">All</button>
+            <button class="filter-btn" onclick="filterDisc('Planet',this)">Planets</button>
+            <button class="filter-btn" onclick="filterDisc('Black Hole',this)">Black Holes</button>
+            <button class="filter-btn" onclick="filterDisc('Exoplanet',this)">Exoplanets</button>
+            <button class="filter-btn" onclick="filterDisc('Physics',this)">Physics</button>
+            <button class="filter-btn" onclick="filterDisc('Moon',this)">Moons</button>
+            <button class="filter-btn" onclick="filterDisc('Technology',this)">Technology</button>
+        </div>
+
+        <section id="discovery-feed" style="max-width: 1000px; margin: 0 auto;"></section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+                <p>Stay curious.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="planets.html">Planets</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Solar Explorer.</div>
+    </footer>
+
+    <script src="js/gallery-data.js"></script>
+    <script src="js/discoveries-data.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        const categoryIcons = {
+            'Planet': '🪐', 'Black Hole': '🕳️', 'Physics': '⚛️',
+            'Exoplanet': '🌍', 'Astronomy': '🔭', 'Moon': '🌙',
+            'Cosmology': '🌌', 'Technology': '🛰️'
+        };
+        const categoryColors = {
+            'Planet': '#ff6b6b', 'Black Hole': '#a855f7', 'Physics': '#00d4ff',
+            'Exoplanet': '#2ed573', 'Astronomy': '#f57209', 'Moon': '#e0c36d',
+            'Cosmology': '#7de3f4', 'Technology': '#3e64ff'
+        };
+
+        function renderDiscoveries(filter) {
+            const container = document.getElementById('discovery-feed');
+            container.innerHTML = '';
+            solarData.discoveries.forEach(news => {
+                if (filter !== 'all' && news.category !== filter) return;
+
+                const color = categoryColors[news.category] || '#00d4ff';
+                const hasImg = news.img && news.img.length > 0;
+                const visualHtml = hasImg
+                    ? `<div class="news-visual" style="padding:0;overflow:hidden;"><img src="${news.img}" alt="${news.title}" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`
+                    : `<div class="news-visual" style="background:radial-gradient(circle at center, ${color}22, #111);font-size:3rem;display:flex;align-items:center;justify-content:center;">${categoryIcons[news.category] || '✨'}</div>`;
+
+                const item = document.createElement('div');
+                item.className = 'news-item';
+                item.innerHTML = `
+                    ${visualHtml}
+                    <div class="news-content">
+                        <span class="news-date">${news.date}
+                            <span class="news-category-badge" style="background:${color}22;color:${color};border:1px solid ${color}44;">${news.category}</span>
+                        </span>
+                        <h2>${news.title}</h2>
+                        <p>${news.desc}</p>
+                        <p style="font-size: 0.9rem; color: #ccc; margin-top: 1rem; border-top: 1px solid #333; padding-top: 1rem;">
+                            ${news.fullDesc}
+                        </p>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function filterDisc(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderDiscoveries(cat);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => renderDiscoveries('all'));
+    </script>
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

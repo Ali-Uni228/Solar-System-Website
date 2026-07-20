@@ -1,0 +1,142 @@
+/* 
+   HOME FEATURE STYLES
+   Handles the look of the main Solar System view, including the Sun 
+   and the planet grid.
+*/
+
+#solar-system-view {
+    display: flex;
+    /* Flex container to center everything */
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+/* 
+    The Main Title (e.g. "The Solar System")
+    Since this sits on the background, we give it a heavy white stroke 
+    or text-shadow so it pops against the galaxy.
+*/
+.page-title {
+    color: #000000;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+}
+
+.page-subtitle {
+    margin-bottom: 3rem;
+    color: #000000;
+    font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* 
+   THE SUN
+   Central interactive element.
+*/
+.sun-container {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #fdb813, #f57209);
+    border-radius: 50%;
+    box-shadow: 0 0 60px #f57209;
+    margin-bottom: 4rem;
+    animation: glow 3s infinite alternate;
+
+    /* Interactivity */
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 10;
+}
+
+.sun-container:hover {
+    transform: scale(1.15);
+    /* Grows on hover */
+    box-shadow: 0 0 100px #fdb813;
+}
+
+/* Tooltip for the Sun */
+.sun-container::after {
+    content: 'Click to Inspect';
+    position: absolute;
+    bottom: -35px;
+    /* Pushed down a bit more */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: var(--font-heading);
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.sun-container:hover::after {
+    opacity: 1;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 40px #f57209;
+    }
+
+    to {
+        box-shadow: 0 0 80px #f57209;
+    }
+}
+
+/* 
+    PLANETS GRID 
+    Container for all the little planet icons.
+*/
+.planets-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Wraps to next line on small screens */
+    gap: 3rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.planet-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* 
+       We add a small glass backdrop to each planet item label 
+       for better readability 
+    */
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.planet-item:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.1);
+    /* Subtle highlight */
+}
+
+.planet-visual {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.5);
+    background-size: cover;
+}
+
+.planet-name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    /* Keep planet names white as they float in space */
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+}

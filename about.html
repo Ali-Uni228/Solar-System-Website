@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Solar System Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-container"></div>
+
+    <nav>
+        <div class="logo">SOLAR <span>EXPLORER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="solar-system.html">Solar System</a>
+            <a href="planets.html">Planets</a>
+            <a href="missions.html">Missions</a>
+            <a href="discoveries.html">Discoveries</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="compare.html">Compare</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-title">
+            <h1>About The Project</h1>
+        </section>
+
+        <section id="introduction">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2>Our Mission</h2>
+                <p style="font-size: 1.1rem; color: #fff; margin-bottom: 2rem;">
+                    The Solar System Explorer is an educational initiative designed to bring the wonders of our cosmic
+                    neighborhood to everyone.
+                    We believe that understanding our place in the universe inspires curiosity and innovation.
+                </p>
+                <div class="card">
+                    <h3>Why Space Exploration Matters</h3>
+                    <p>
+                        From monitoring climate change to seeking answers about the origins of life, space exploration
+                        drives humanity forward.
+                        It pushes the boundaries of our technology and unites us in a common quest for knowledge.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="what-you-learn">
+            <h2 style="text-align: center;">What You'll Explore</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🪐</div>
+                    <h3>The Giants</h3>
+                    <p>Detailed data on all 8 major planets and dwarf planets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Humanities Voyage</h3>
+                    <p>Track historic and upcoming missions from NASA, ESA, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔭</div>
+                    <h3>New Horizons</h3>
+                    <p>Stay updated with the latest scientific discoveries.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="data-sources" style="text-align: center;">
+            <h2>Data Sources & Credibility</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem auto;">
+                Accuracy is our top priority. All astronomical data, imagery, and mission details are sourced directly
+                from reputable space agencies.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <div class="card" style="min-width: 200px;">
+                    <h3 style="color: var(--accent-color);">NASA</h3>
+                    <p style="margin-bottom: 0;">Open APIs & Image Library</p>
+                </div>
+                <div class="card" style="min-width: 200px;">
+                    <h3 style="color: var(--accent-color);">ESA</h3>
+                    <p style="margin-bottom: 0;">European Space Agency Info</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="future-goals">
+            <div class="card" style="border-left: 4px solid var(--accent-color);">
+                <h2>🚀 Future Roadmap</h2>
+                <p>We are constantly expanding. Upcoming features include:</p>
+                <ul style="list-style-position: inside; color: #ccc;">
+                    <li>Interactive 3D Solar System Simulation</li>
+                    <li>Real-time ISS Tracker</li>
+                    <li>Community Quiz Challenges</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">SOLAR <span>EXPLORER</span></div>
+                <p>Inspiring the next generation of astronomers.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Project Team</h4>
+                <ul class="footer-links">
+                    <li>Ali Haider</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Solar Explorer.
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+    </script>
+    <script src="js/transition.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

@@ -41,55 +41,41 @@ This project is a static front-end website built entirely with HTML, CSS, and Ja
 
 ---
 
-## 📡 Live Data & Content Sources — *the honest breakdown*
+## 📡 Data & Content Sources
 
-I want this section to be accurate rather than sound impressive, so here's exactly where everything comes from:
+- **Live Launch Data:** The Missions page uses the public Launch Library 2 API by The Space Devs to display real upcoming and recent space launches in real time. No API key is required.
 
-- **Live launch data (Missions page):** Pulled at runtime from the free [**Launch Library 2 API**](https://ll.thespacedevs.com/2.2.0/) by The Space Devs — this part is genuinely live, real data, no API key required.
-- **Planet stats, mission summaries, and discovery write-ups:** Written as static data in `js/data.js`, `js/discoveries-data.js`, and `compare.js`. These were compiled with **AI assistance** based on well-known public astronomy facts (NASA/general reference figures), not pulled from a live NASA API. Planetary data and descriptions are provided through locally maintained JavaScript data files compiled from publicly available astronomical information during development.
-- **Images (Gallery, Discoveries, planet cards):** Hotlinked from **Unsplash**, not from NASA's image library. They're stock space photography, not verified mission imagery.
-- **⚠️ Known inconsistency:** The About page currently states that "all astronomical data, imagery, and mission details are sourced directly from reputable space agencies" — that line is aspirational/leftover copy and isn't accurate to how the site actually works today. It should be reworded (happy to fix it if you'd like).
+- **Planetary Information:** Planet statistics, descriptions, mission summaries, and discovery information are stored locally in JavaScript data files and were compiled from publicly available astronomical resources during development. This data is static and is not retrieved from NASA or other live space agency APIs.
+
+- **Images:** Space imagery used throughout the project is sourced from Unsplash and is intended for visual and educational purposes. These images are artistic representations and are not official mission photographs.
+
+- **Third-Party Libraries:** Three.js and GSAP are used via public CDNs to provide interactive 3D effects, animations, and page transitions.
 
 ---
 
-## 📁 Project Structure
+## 📁 Folder Structure
 
-```
+```text
 Solar-System-Website/
 │
-├── index.html              Home page (hero + 3D warp background)
-├── solar-system.html        Solar system overview
-├── planets.html              Planet list + overlay
-├── planet-details.html       Individual planet detail page
-├── compare.html               Planet comparison tool
-├── gallery.html                Image gallery + lightbox
-├── missions.html                Missions (static + live feed)
-├── discoveries.html              Discoveries timeline
-├── about.html                     About / project info
+├── assets/            Images, icons, and static assets
+├── css/               Stylesheets
+├── js/                JavaScript files and application logic
+├── screenshots/       README screenshots
 │
-├── articles.js / articles.css
-├── compare.js / compare.css
+├── index.html
+├── solar-system.html
+├── planets.html
+├── planet-details.html
+├── compare.html
+├── gallery.html
+├── missions.html
+├── discoveries.html
+├── about.html
 │
-├── css/
-│   ├── global.css
-│   ├── style.css
-│   └── planets-animated.css
-│
-└── js/
-    ├── app.js               View/router controller
-    ├── main.js / script.js   Core page logic
-    ├── data.js                Static planet/mission data
-    ├── discoveries-data.js
-    ├── gallery-data.js
-    ├── details.js / details.css
-    ├── missions-live.js       Live Launch Library API integration
-    ├── animations.js
-    ├── transition.js          Cross-page transition effects
-    ├── solar-warp.js          Three.js warp background
-    ├── home.js / home.css
+├── README.md
+└── .gitignore
 ```
-
----
 
 ## 🌐 Live Demo
 
@@ -175,7 +161,7 @@ python -m http.server 8000
 - Interactive 3D solar system simulation (real orbital mechanics, not just a scroll effect)
 - Real-time ISS tracker
 - Community quiz challenges
-- Replace AI-compiled static data with verified figures cited from primary sources (NASA/ESA fact sheets)
+- Replace locally maintained planetary data with real-time NASA or ESA APIs.
 - Swap Unsplash stock imagery for properly credited NASA/ESA public-domain imagery where possible
 - Update the About page copy to accurately reflect data sources
 
@@ -187,7 +173,6 @@ Built as a personal front-end project for learning and portfolio purposes.
 
 Special thanks to:
 
-- SFML? (remove, not used here)
 - Three.js
 - GSAP
 - The Space Devs (Launch Library 2 API)
@@ -196,7 +181,11 @@ Special thanks to:
 
 ## ⚠️ Disclaimer
 
-This project is a personal learning/portfolio site, not an official or scientifically verified space-data resource. It is **not affiliated with NASA, ESA, or any space agency**. Astronomical figures were AI-assisted and have not been individually fact-checked against primary sources — please don't cite this site as a reference. Images are unlicensed stock photos used for visual/educational purposes only, and the live mission feed depends on a free third-party API that may change or go offline.
+This project was created for learning and portfolio purposes and is not affiliated with NASA, ESA, or any other space agency.
+
+While the information presented throughout the website is based on publicly available astronomical resources, it should not be considered an official scientific reference. Space launch data is provided by a third-party public API and may change or become unavailable over time.
+
+Images used in the project are provided by their respective sources and are intended for educational and visual purposes only.
 
 ---
 

@@ -91,25 +91,35 @@ Solar-System-Website/
 
 ---
 
+## 🌐 Live Demo
+
+Try the project online without any setup:
+
+https://solar-system-explorer-rho.vercel.app/
+
+---
+
 ## ▶️ How to Run the Project
 
 This is a static site — no installation or build step needed.
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/Ali-Uni228/solar-system-explorer.git
-   ```
-2. Open `index.html` directly in a browser, **or** serve it locally for the best experience (some browsers restrict features when opened via `file://`):
-   ```bash
-   # using Python
-   python -m http.server 8000
-   # then visit http://localhost:8000
-   ```
-3. Navigate the site using the nav bar at the top of each page.
 
-> Note: An internet connection is required for Google Fonts, the Three.js/GSAP CDN scripts, Unsplash images, and the live missions feed — nothing is bundled locally.
+```bash
+git clone https://github.com/Ali-Uni228/Solar-System-Website.git
+```
 
----
+2. Open `index.html` directly in a browser, or serve it locally for the best experience:
+
+```bash
+# using Python
+python -m http.server 8000
+# then visit http://localhost:8000
+```
+
+3. Navigate the site using the navigation bar.
+
+> Note: An internet connection is required for Google Fonts, the Three.js and GSAP CDN scripts, Unsplash images, and the live missions feed.
 
 ## 📸 Screenshots
 
